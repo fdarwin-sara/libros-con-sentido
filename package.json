@@ -1,0 +1,38 @@
+{
+  "name": "libros-con-sentido",
+  "private": true,
+  "scripts": {
+    "start": "ng serve --host 127.0.0.1",
+    "api": "npm run build:api && node --env-file-if-exists=.env dist/api/main.js",
+    "build": "npm run build:web && npm run build:api",
+    "newsletter:export": "tsc -p tsconfig.server.json && node --env-file-if-exists=.env dist/api/export-newsletter.js",
+    "build:web": "ng build",
+    "build:api": "tsc -p tsconfig.server.json"
+  },
+  "dependencies": {
+    "@angular/cdk": "^21.0.0",
+    "@angular/common": "^21.0.0",
+    "@angular/compiler": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "@angular/forms": "^21.0.0",
+    "@angular/material": "^21.0.0",
+    "@angular/platform-browser": "^21.0.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/anton": "^5.2.0",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/throttler": "^6.4.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.0.0",
+    "@angular/cli": "^21.0.0",
+    "@angular/compiler-cli": "^21.0.0",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "~5.9.3"
+  }
+}

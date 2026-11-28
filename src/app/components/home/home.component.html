@@ -1,0 +1,122 @@
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header" id="inicio">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio" aria-label="Libros con Sentido, inicio">
+      @if (organization.logo; as logo) { <img class="brand-logo" [src]="logo" alt=""> } @else { <span class="brand-icon" aria-hidden="true">▤</span> }
+      <span>LIBROS CON<br>SENTIDO<span class="dot">.</span></span>
+    </a>
+    <button class="menu-button" mat-stroked-button type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="site-nav">Menú</button>
+    <nav id="site-nav" [class.open]="menuOpen()" aria-label="Navegación principal" (keydown.escape)="menuOpen.set(false)">
+      <a href="#nosotros" (click)="menuOpen.set(false)">Nosotros</a>
+      <a href="#que-hacemos" (click)="menuOpen.set(false)">Qué hacemos</a>
+      <a href="#impacto" (click)="menuOpen.set(false)">Impacto</a>
+      <a href="#recursos" (click)="menuOpen.set(false)">Recursos</a>
+      <a mat-flat-button class="action yellow" href="#sumate" (click)="menuOpen.set(false)">Súmate <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> EDUCACIÓN, LECTURA Y OPORTUNIDADES</p>
+        <h1>APRENDER<br><em>ABRE PUERTAS.</em></h1>
+        <p>Acercamos recursos, conocimientos y oportunidades a jóvenes que quieren seguir aprendiendo y construir su futuro.</p>
+        <div class="actions">
+          <a mat-flat-button class="action dark" href="#recursos">Explora oportunidades <span aria-hidden="true">↗</span></a>
+          <a mat-stroked-button class="action outline" href="#nosotros">Conócenos <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="lectura.jpg" width="1448" height="1086" alt="" fetchpriority="high">
+        <figcaption>Imagen ilustrativa</figcaption>
+        <span class="spark" aria-hidden="true">✦</span>
+      </figure>
+    </div>
+  </section>
+  <section id="nosotros" class="wrap about section">
+    <div><p class="kicker"><span></span> QUIÉNES SOMOS</p><h2>Más que libros,<br>oportunidades para crecer.</h2></div>
+    <div class="about-copy"><p>Somos una organización juvenil peruana. Impulsamos el aprendizaje y el desarrollo de estudiantes a través de la lectura, la cultura y el acceso a recursos educativos.</p><p>Nacimos para acercar la lectura a más personas. Hoy ampliamos ese propósito con herramientas para el desarrollo académico y personal de jóvenes en el Perú.</p></div>
+  </section>
+  <section class="section work" id="que-hacemos">
+    <div class="wrap">
+      <p class="kicker"><span></span> QUÉ HACEMOS</p>
+      <h2>Aprendemos en comunidad.</h2>
+      <div class="cards">
+        @for (area of areas; track area.title) {
+          <article><span class="area-icon" aria-hidden="true">{{ area.icon }}</span><h3>{{ area.title }}</h3><p>{{ area.description }}</p></article>
+        }
+      </div>
+      <div class="previous"><h3>Proyectos anteriores</h3>@if (organization.projects.length) {
+          <div class="cards">
+            @for (project of organization.projects; track project.title) {
+              <article>
+                @if (project.year) { <p>{{ project.year }}</p> }
+                <h3>{{ project.title }}</h3><p>{{ project.description }}</p>
+                @if (project.url) {
+                  <a [href]="project.url">Explorar {{ project.title }} <span aria-hidden="true">↗</span></a>
+                }
+              </article>
+            }
+          </div>
+        } @else {
+          <p>Compartiremos aquí la historia de nuestros proyectos cuando la organización confirme sus fechas y resultados.</p>
+        }</div>
+    </div>
+  </section>
+  <section class="section impact" id="impacto">
+    <div class="wrap split"><div><p class="kicker"><span></span> NUESTRO IMPACTO</p>@if (organization.impact; as report) {
+        <h2>Así avanza nuestro trabajo.</h2>
+        <p class="impact-period">{{ report.period }} · {{ report.source }}</p>
+      } @else {
+        <h2>Estamos construyendo<br>una nueva etapa.</h2>
+      }
+      </div>
+      @if (organization.impact; as report) {
+        <dl class="measures">
+          @for (measure of report.measures; track measure.label) {
+            <div><dt>{{ measure.label }}</dt><dd>{{ measure.value }}</dd></div>
+          }
+        </dl>
+      } @else {
+        <p>Queremos saber a quiénes llegan nuestros recursos y cómo les ayudan. Compartiremos los resultados de nuestras iniciativas cuando estén documentados.</p>
+      }</div>
+  </section>
+  <section class="section wrap" id="recursos">
+    <p class="kicker"><span></span> RECURSOS Y OPORTUNIDADES</p><h2>Tu próximo paso empieza aquí.</h2>
+    <mat-accordion>
+      @for (item of series; track item.title) {
+        <mat-expansion-panel><mat-expansion-panel-header><mat-panel-title>{{ item.title }}</mat-panel-title></mat-expansion-panel-header><p>{{ item.description }}</p>@if (item.link) { <a [href]="item.link">{{ item.label }} <span aria-hidden="true">↗</span></a> }</mat-expansion-panel>
+      }
+    </mat-accordion>
+  </section>
+  <section class="section join" id="sumate">
+    <div class="wrap split">
+      <div><p class="kicker"><span></span> VOLUNTARIADO</p><h2>Hagamos que aprender<br>llegue más lejos.</h2></div>
+      <div><p>Si te interesa aportar tu tiempo e ideas a proyectos educativos, entérate de cómo participar cuando abramos la próxima convocatoria.</p>@if (organization.volunteerApplication; as application) {
+        <a mat-flat-button class="action dark" [href]="application">Ver convocatoria y postular <span aria-hidden="true">↗</span></a>
+      } @else {
+        <p><strong>Postulaciones cerradas por ahora.</strong></p>
+        <a mat-flat-button class="action dark" href="#boletin">Avísenme por correo <span aria-hidden="true">↗</span></a>
+      }</div>
+    </div>
+  </section>
+  <section class="section newsletter" id="boletin">
+    <div class="wrap split">
+      <div><p class="kicker"><span></span> BOLETÍN</p><h2>Sigamos en contacto.</h2><p>Recibe recursos educativos, convocatorias y noticias de Libros con Sentido.</p></div>
+      <form [formGroup]="form" (ngSubmit)="subscribe()">
+        <div class="bot-field" aria-hidden="true" inert><label>Sitio web <input formControlName="website" tabindex="-1" autocomplete="off"></label></div>
+        <mat-form-field appearance="outline"><mat-label>Tu correo electrónico</mat-label><input matInput type="email" formControlName="email" maxlength="254" autocomplete="email" required></mat-form-field>
+        <mat-checkbox formControlName="consent">Acepto que Libros con Sentido use mi correo para enviarme el boletín.</mat-checkbox>
+        @if (organization.privacyPolicy; as policy) {
+          <a [href]="policy">Aviso de privacidad del boletín</a>
+        }
+        <button mat-flat-button class="action yellow" type="submit" [disabled]="busy()">{{ busy() ? 'Guardando…' : 'Suscribirme' }} <span aria-hidden="true">↗</span></button>
+        <p class="feedback" role="status">{{ message() }}</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer id="contacto"><div class="wrap footer-inner"><a class="brand" href="#inicio">@if (organization.logo; as logo) { <img class="brand-logo" [src]="logo" alt=""> } @else { <span class="brand-icon" aria-hidden="true">▤</span> }<span>LIBROS CON<br>SENTIDO<span class="dot">.</span></span></a><p>Educación, aprendizaje y oportunidades · Perú</p>@if (organization.contactEmail; as email) { <a [href]="'mailto:' + email">Contacto</a> }
+    @if (organization.instagram; as instagram) { <a [href]="instagram">Instagram</a> }
+    <a href="#inicio">Volver arriba ↑</a></div></footer>
